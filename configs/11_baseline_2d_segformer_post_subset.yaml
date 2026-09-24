@@ -1,0 +1,87 @@
+dataset:
+  batch_size: 8
+  drop_last: false
+  image_key: s3olci
+  manifest_path: data/tmb-s3/manifest.parquet
+  mask_key: firemask
+  modalities:
+  - s3olci
+  num_workers: 2
+  plot_ignore_index: 255
+  plot_rgb_indices:
+  - 2
+  - 3
+  - 4
+  require_fire: true
+  return_cloudmask: false
+  static_layers:
+  - landcover
+  temporal_mode: post
+  temporal_strategy: variable
+  zarr_dir: data/tmb-s3/data
+experiment:
+  base_name: baseline_2d_segformer_post_subset
+model:
+  in_channels: 6
+  type: mini_segformer
+  num_classes: 2
+  embed_dims:
+  - 32
+  - 64
+  - 160
+  num_heads:
+  - 1
+  - 2
+  - 5
+  sr_ratios:
+  - 4
+  - 2
+  - 1
+  depths:
+  - 2
+  - 2
+  - 2
+  decoder_dim: 128
+  drop_rate: 0.0
+  attn_drop: 0.0
+module:
+  cloud_gt_weight: 0.0
+  gt_weight: 1.0
+  ignore_index: 255
+  lambda_cloud: 0.0
+  lambda_tc: 0.0
+  lr: 0.001
+  mode: 2d_loss
+  num_classes: 2
+  padding: 0
+  padding_mode: reflect
+  type: supervised
+  weight_decay: 0.0001
+train_plot:
+  every_n_epochs: 1
+  max_timesteps: 8
+  n_samples: 4
+trainer:
+  accelerator: auto
+  devices: 1
+  gradient_clip_val: 1.0
+  log_every_n_steps: 10
+  max_epochs: 100
+  precision: 16-mixed
+transform:
+  bands:
+  - 20
+  - 16
+  - 7
+  - 5
+  - 3
+  focus_key: firemask
+  landcover_key: landcover
+  size: 64
+  type: S3OLCIMeanTeacherTransform
+val_plot:
+  every_n_epochs: 1
+  n_samples: 4
+wandb:
+  entity: null
+  project: tmb-s3

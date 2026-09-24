@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.ruff_cache/
+
+# data, runs and generated artefacts
+data/
+outputs/
+wandb/
+lightning_logs/
+figures/
+table1.csv
+*.ckpt

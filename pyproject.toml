@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tmb-s3"
+version = "1.0.0"
+authors = [{ name = "Luca Barco", email = "luca.barco@linksfoundation.com" }]
+description = "TMB-S3: Temporal Modelling for Burn Scars on Sentinel-3 (code for the paper)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "torch>=2.11.0",
+    "torchvision>=0.26.0",
+    "lightning>=2.6.4",
+    "segmentation-models-pytorch>=0.5.0",
+    "numpy>=2.4.6",
+    "pandas>=3.0.3",
+    "pyarrow>=24.0.0",
+    "zarr>=3.2.1",
+    "pyyaml>=6.0.3",
+    "matplotlib>=3.10.9",
+    "wandb>=0.27.0",
+    "safetensors>=0.7.0",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.9.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bafep"]
+
+[tool.ruff]
+line-length = 119
+
+[tool.ruff.lint]
+select = ["E", "F", "UP", "I"]
+isort = { known-first-party = ["bafep"] }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+torchvision = [{ index = "pytorch-cu128" }]
